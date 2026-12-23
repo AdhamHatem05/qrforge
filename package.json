@@ -1,0 +1,24 @@
+{
+  "name": "qrforge",
+  "productName": "QRForge",
+  "version": "1.0.0",
+  "description": "Create and read QR codes offline on Windows.",
+  "main": "src/main.js",
+  "author": "Adham Hatem",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-packager": "^17.1.2",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^26.3.0",
+    "resedit": "^3.1.1"
+  }
+}

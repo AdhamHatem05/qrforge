@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Select a region</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; cursor: crosshair; background: #000; }
+  #shot { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: fill; user-select: none; -webkit-user-drag: none; }
+  #dim { position: fixed; inset: 0; background: rgba(10,12,15,0.55); }
+  #sel { position: fixed; border: 1px solid #14b8a6; box-shadow: 0 0 0 9999px rgba(10,12,15,0.55); display: none; }
+  #hint {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    font: 12px "Segoe UI", system-ui, sans-serif; color: #e7ebf0;
+    background: rgba(20,23,28,0.92); border: 1px solid #2a313a; border-radius: 3px;
+    padding: 6px 10px; letter-spacing: 0.01em;
+  }
+  #size {
+    position: fixed; font: 11px "Segoe UI", system-ui, sans-serif; color: #e7ebf0;
+    background: rgba(20,23,28,0.92); border: 1px solid #2a313a; border-radius: 3px;
+    padding: 2px 6px; display: none;
+  }
+</style>
+</head>
+<body>
+  <img id="shot" />
+  <div id="dim"></div>
+  <div id="sel"></div>
+  <div id="hint">Drag over the QR code &middot; Esc to cancel</div>
+  <div id="size"></div>
+<script>
+  const { ipcRenderer } = require('electron');
+  const params = new URLSearchParams(location.search);
+  const shotPath = params.get('shot');
+  const img = document.getElementById('shot');
+  const sel = document.getElementById('sel');
+  const dim = document.getElementById('dim');
+  const hint = document.getElementById('hint');
+  const sizeTag = document.getElementById('size');
+  img.src = 'file://' + shotPath.replace(/\\/g, '/');
+
+  let start = null;
+  let dragging = false;
+
+  function draw(x, y, w, h) {
+    sel.style.display = 'block';
+    sel.style.left = x + 'px';
+    sel.style.top = y + 'px';
+    sel.style.width = w + 'px';
+    sel.style.height = h + 'px';
+    sizeTag.style.display = 'block';
+    sizeTag.textContent = Math.round(w) + ' x ' + Math.round(h);
+    sizeTag.style.left = Math.min(window.innerWidth - 70, x + 6) + 'px';
+    sizeTag.style.top = Math.max(6, y - 20) + 'px';
+  }
+
+  window.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    start = { x: e.clientX, y: e.clientY };
+    dim.style.display = 'none';
+    hint.style.display = 'none';
+    draw(start.x, start.y, 0, 0);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    const x = Math.min(start.x, e.clientX);
+    const y = Math.min(start.y, e.clientY);
+    draw(x, y, Math.abs(e.clientX - start.x), Math.abs(e.clientY - start.y));
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const x = Math.min(start.x, e.clientX);
+    const y = Math.min(start.y, e.clientY);
+    const w = Math.abs(e.clientX - start.x);
+    const h = Math.abs(e.clientY - start.y);
+    if (w < 8 || h < 8) { ipcRenderer.send('region:cancel'); return; }
+    ipcRenderer.send('region:done', { x, y, width: w, height: h });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') ipcRenderer.send('region:cancel');
+  });
+</script>
+</body>
+</html>

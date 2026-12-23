@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>QRForge</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span class="name">QRForge</span></div>
+    <div class="tagline">Create and read QR codes on this PC</div>
+    <div class="ver" id="ver">v1.0.0</div>
+  </header>
+
+  <div class="body">
+    <nav class="rail">
+      <button class="nav is-active" data-view="create">
+        <span class="nav-ico create-ico" aria-hidden="true"></span><span>Create</span>
+      </button>
+      <button class="nav" data-view="read">
+        <span class="nav-ico read-ico" aria-hidden="true"></span><span>Read</span>
+      </button>
+      <div class="rail-foot">Offline. Nothing you type or scan leaves this PC.</div>
+    </nav>
+
+    <main>
+      <!-- ============================ CREATE ============================ -->
+      <section class="view is-active" id="view-create">
+        <div class="split">
+          <div class="col-form">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Content</span>
+                <div class="segmented" id="type-switch">
+                  <button class="seg is-active" data-type="text">Text</button>
+                  <button class="seg" data-type="url">URL</button>
+                  <button class="seg" data-type="wifi">Wi-Fi</button>
+                  <button class="seg" data-type="contact">Contact</button>
+                  <button class="seg" data-type="email">Email</button>
+                  <button class="seg" data-type="phone">Phone</button>
+                </div>
+              </div>
+
+              <div class="panel-body">
+                <div class="fields is-active" data-fields="text">
+                  <label class="field">
+                    <span class="label">Text</span>
+                    <textarea id="f-text" rows="5" placeholder="Anything you want to encode, Arabic included."></textarea>
+                  </label>
+                </div>
+
+                <div class="fields" data-fields="url">
+                  <label class="field">
+                    <span class="label">Link</span>
+                    <input id="f-url" type="text" placeholder="https://example.com" spellcheck="false" />
+                  </label>
+                </div>
+
+                <div class="fields" data-fields="wifi">
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="label">Network name (SSID)</span>
+                      <input id="f-wifi-ssid" type="text" placeholder="MyNetwork" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span class="label">Encryption</span>
+                      <select id="f-wifi-enc">
+                        <option value="WPA">WPA / WPA2 / WPA3</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">None (open)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="label">Password</span>
+                    <input id="f-wifi-pass" type="text" placeholder="Network password" spellcheck="false" />
+                  </label>
+                  <label class="check">
+                    <input id="f-wifi-hidden" type="checkbox" />
+                    <span>Hidden network</span>
+                  </label>
+                  <p class="note">Scanning this code joins the network. The password is stored in the code itself, so treat the code like the password.</p>
+                </div>
+
+                <div class="fields" data-fields="contact">
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="label">First name</span>
+                      <input id="f-vc-first" type="text" />
+                    </label>
+                    <label class="field">
+                      <span class="label">Last name</span>
+                      <input id="f-vc-last" type="text" />
+                    </label>
+                  </div>
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="label">Company</span>
+                      <input id="f-vc-org" type="text" />
+                    </label>
+                    <label class="field">
+                      <span class="label">Job title</span>
+                      <input id="f-vc-title" type="text" />
+                    </label>
+                  </div>
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="label">Phone</span>
+                      <input id="f-vc-phone" type="text" placeholder="+20 100 000 0000" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span class="label">Email</span>
+                      <input id="f-vc-email" type="text" placeholder="name@example.com" spellcheck="false" />
+                    </label>
+                  </div>
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="label">Website</span>
+                      <input id="f-vc-url" type="text" placeholder="example.com" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span class="label">Address</span>
+                      <input id="f-vc-adr" type="text" placeholder="Street, city, country" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="fields" data-fields="email">
+                  <label class="field">
+                    <span class="label">To</span>
+                    <input id="f-em-to" type="text" placeholder="name@example.com" spellcheck="false" />
+                  </label>
+                  <label class="field">
+                    <span class="label">Subject</span>
+                    <input id="f-em-subject" type="text" />
+                  </label>
+                  <label class="field">
+                    <span class="label">Message</span>
+                    <textarea id="f-em-body" rows="3"></textarea>
+                  </label>
+                </div>
+
+                <div class="fields" data-fields="phone">
+                  <label class="field">
+                    <span class="label">Phone number</span>
+                    <input id="f-ph-number" type="text" placeholder="+20 100 000 0000" spellcheck="false" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title">Encoding</span></div>
+              <div class="panel-body">
+                <div class="grid-3">
+                  <label class="field">
+                    <span class="label">Error correction</span>
+                    <select id="opt-ecc">
+                      <option value="M">M &middot; 15%</option>
+                      <option value="L">L &middot; 7%</option>
+                      <option value="Q">Q &middot; 25%</option>
+                      <option value="H">H &middot; 30%</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="label">Export size</span>
+                    <select id="opt-size">
+                      <option value="256">256 px</option>
+                      <option value="512" selected>512 px</option>
+                      <option value="1024">1024 px</option>
+                      <option value="2048">2048 px</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="label">Quiet zone</span>
+                    <select id="opt-margin">
+                      <option value="0">None</option>
+                      <option value="2">2 modules</option>
+                      <option value="4" selected>4 modules</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Batch</span>
+                <span class="panel-hint">One entry per line &rarr; one PNG per line</span>
+              </div>
+              <div class="panel-body">
+                <label class="field">
+                  <textarea id="batch-input" rows="4" placeholder="https://example.com/one&#10;https://example.com/two&#10;https://example.com/three" spellcheck="false"></textarea>
+                </label>
+                <div class="row-actions">
+                  <button class="btn" id="btn-batch">Export PNGs&hellip;</button>
+                  <span class="status" id="batch-status"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-preview">
+            <div class="panel panel-preview">
+              <div class="panel-head"><span class="panel-title">Preview</span></div>
+              <div class="preview-stage">
+                <div class="qr-card" id="qr-card">
+                  <canvas id="preview" width="320" height="320"></canvas>
+                  <div class="preview-empty" id="preview-empty">Fill in the content to see the code</div>
+                </div>
+              </div>
+              <div class="preview-meta" id="preview-meta">No code yet</div>
+              <div class="preview-actions">
+                <button class="btn btn-primary" id="btn-png">Save PNG</button>
+                <button class="btn" id="btn-svg">Save SVG</button>
+                <button class="btn" id="btn-copy">Copy image</button>
+              </div>
+              <div class="status status-line" id="create-status"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================= READ ============================= -->
+      <section class="view" id="view-read">
+        <div class="split split-read">
+          <div class="col-form">
+            <div class="panel">
+              <div class="panel-head"><span class="panel-title">Source</span></div>
+              <div class="panel-body">
+                <div class="row-actions wrap">
+                  <button class="btn btn-primary" id="btn-open">Open image&hellip;</button>
+                  <button class="btn" id="btn-paste">From clipboard</button>
+                  <button class="btn" id="btn-region">Capture region&hellip;</button>
+                </div>
+                <div class="drop-zone" id="drop-zone">
+                  <span>Drop an image here</span>
+                </div>
+                <p class="note">PNG, JPG, WEBP, BMP and GIF. Screenshots, photos of a screen and cropped codes all read; a small or blurry code may not.</p>
+                <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif,image/avif" style="display:none" />
+                <div class="source-strip">
+                  <div class="thumb" id="read-thumb"><span>No image</span></div>
+                  <div class="source-meta">
+                    <div class="source-name" id="read-source">Nothing loaded</div>
+                    <div class="source-size" id="read-dims"></div>
+                  </div>
+                </div>
+                <div class="status status-line" id="read-status"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="col-preview">
+            <div class="panel panel-preview">
+              <div class="panel-head"><span class="panel-title">Decoded</span></div>
+              <div class="panel-body panel-body-grow">
+                <textarea id="read-text" class="result" rows="16" readonly placeholder="The text inside the code appears here."></textarea>
+                <div class="row-actions">
+                  <button class="btn" id="btn-copy-text">Copy text</button>
+                  <span class="status" id="copy-status"></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
