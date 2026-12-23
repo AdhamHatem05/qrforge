@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14171c" />
+<title>QRForge</title>
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>QRForge</span></div>
+    <span class="pill">Offline</span>
+  </header>
+
+  <nav class="switch" role="tablist">
+    <button class="switch-btn on" data-view="create" role="tab" aria-selected="true">Create</button>
+    <button class="switch-btn" data-view="read" role="tab" aria-selected="false">Read</button>
+  </nav>
+
+  <main>
+    <section class="view on" id="view-create">
+      <div class="chips" role="tablist">
+        <button class="chip on" data-type="text">Text</button>
+        <button class="chip" data-type="url">URL</button>
+        <button class="chip" data-type="wifi">Wi-Fi</button>
+        <button class="chip" data-type="contact">Contact</button>
+        <button class="chip" data-type="email">Email</button>
+        <button class="chip" data-type="phone">Phone</button>
+      </div>
+
+      <div class="fields on" data-fields="text">
+        <label class="field"><span>Text</span>
+          <textarea id="f-text" rows="3" placeholder="Anything, Arabic included"></textarea>
+        </label>
+      </div>
+
+      <div class="fields" data-fields="url">
+        <label class="field"><span>Link</span>
+          <input id="f-url" type="url" inputmode="url" placeholder="example.com" autocapitalize="off" autocorrect="off" />
+        </label>
+      </div>
+
+      <div class="fields" data-fields="wifi">
+        <label class="field"><span>Network name</span>
+          <input id="f-wifi-ssid" type="text" placeholder="MyNetwork" autocapitalize="off" autocorrect="off" />
+        </label>
+        <label class="field"><span>Password</span>
+          <input id="f-wifi-pass" type="text" placeholder="Network password" autocapitalize="off" autocorrect="off" />
+        </label>
+        <label class="field"><span>Security</span>
+          <select id="f-wifi-enc">
+            <option value="WPA">WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Open (no password)</option>
+          </select>
+        </label>
+        <label class="check"><input id="f-wifi-hidden" type="checkbox" /><span>Hidden network</span></label>
+      </div>
+
+      <div class="fields" data-fields="contact">
+        <div class="row2">
+          <label class="field"><span>First name</span><input id="f-vc-first" type="text" /></label>
+          <label class="field"><span>Last name</span><input id="f-vc-last" type="text" /></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Company</span><input id="f-vc-org" type="text" /></label>
+          <label class="field"><span>Job title</span><input id="f-vc-title" type="text" /></label>
+        </div>
+        <label class="field"><span>Phone</span><input id="f-vc-phone" type="tel" inputmode="tel" /></label>
+        <label class="field"><span>Email</span><input id="f-vc-email" type="email" inputmode="email" autocapitalize="off" /></label>
+        <label class="field"><span>Website</span><input id="f-vc-url" type="url" inputmode="url" autocapitalize="off" /></label>
+        <label class="field"><span>Address</span><input id="f-vc-adr" type="text" /></label>
+      </div>
+
+      <div class="fields" data-fields="email">
+        <label class="field"><span>To</span><input id="f-em-to" type="email" inputmode="email" autocapitalize="off" /></label>
+        <label class="field"><span>Subject</span><input id="f-em-subject" type="text" /></label>
+        <label class="field"><span>Message</span><textarea id="f-em-body" rows="2"></textarea></label>
+      </div>
+
+      <div class="fields" data-fields="phone">
+        <label class="field"><span>Phone number</span><input id="f-ph-number" type="tel" inputmode="tel" placeholder="+20 100 000 0000" /></label>
+      </div>
+
+      <div class="card preview-card">
+        <div class="qr-holder">
+          <canvas id="preview" width="260" height="260"></canvas>
+          <div class="empty" id="preview-empty">Type something to see the code</div>
+        </div>
+        <div class="meta" id="preview-meta">No code yet</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-share" disabled>Share image</button>
+        <button class="btn" id="btn-save" disabled>Save PNG</button>
+        <button class="btn" id="btn-copy" disabled>Copy</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-read">
+      <div class="scanner" id="scanner">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+        <div class="scan-state" id="scan-state">Camera is off</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-cam">Start camera</button>
+        <label class="btn" for="gallery">Choose image</label>
+        <input id="gallery" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="card result-card">
+        <div class="result-head">
+          <span id="result-status">Nothing scanned yet</span>
+          <button class="btn tiny" id="btn-copy-result" disabled>Copy</button>
+        </div>
+        <textarea id="result" readonly placeholder="The text inside the code appears here"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">Codes are made and read on this device. Nothing is uploaded.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./lib/qrcode.min.js"></script>
+<script src="./lib/jsqr.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

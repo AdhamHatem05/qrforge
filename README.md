@@ -2,7 +2,7 @@
 
 Create and read QR codes on Windows. Offline, no account, no network calls.
 
-![Create tab](docs/create.png)
+![Create tab](docs/screens/create.png)
 
 ## What it does
 
@@ -10,7 +10,7 @@ Create and read QR codes on Windows. Offline, no account, no network calls.
 
 **Read.** Open an image, read the clipboard, or drag a box over anything on screen with Capture region. The decoded text lands in a box you can copy. If nothing can be read, the app says so and leaves the result empty instead of guessing.
 
-![Read tab](docs/read.png)
+![Read tab](docs/screens/read.png)
 
 ## Run from source
 
