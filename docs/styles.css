@@ -292,8 +292,7 @@ a { color: inherit; }
 @media (max-width: 900px) {
   .qf { padding: 0 20px; }
   .qf-hero { grid-template-columns: 1fr; gap: 30px; padding: 36px 0 34px; }
-  .qf-hero-figure { order: -1; }
-  .qf-hero-figure img { max-width: 300px; }
+  .qf-hero-figure img { max-width: 288px; }
   .qf-lede { max-width: none; }
   .qf-shots { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .qf-downloads { grid-template-columns: 1fr; }
