@@ -163,3 +163,29 @@ input::placeholder, textarea::placeholder { color: var(--muted-2); }
   .switch { margin: 10px 0 12px; }
   .switch-btn { height: 50px; }
 }
+
+/* ---- APK additions: RTL fixes, hints, link-safety card ---- */
+[dir="rtl"] .switch-btn { border-right: 0; border-left: 1px solid var(--border); }
+[dir="rtl"] .switch-btn:last-child { border-left: 0; }
+.hint { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted-2); overflow-wrap: anywhere; }
+
+.link-card { padding: 12px; }
+.link-head { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; }
+#link-verdict {
+  font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.link-card.safe #link-verdict { border-color: rgba(20, 184, 166, 0.5); color: #7fe3d7; background: var(--accent-soft); }
+.link-card.warn #link-verdict { border-color: rgba(226, 180, 95, 0.5); color: #f0cd93; background: rgba(226, 180, 95, 0.1); }
+.link-card.danger #link-verdict { border-color: rgba(226, 114, 95, 0.5); color: #f0a294; background: rgba(226, 114, 95, 0.1); }
+.link-url {
+  background: var(--field); border: 1px solid var(--border); border-radius: 3px;
+  padding: 11px 12px; font-size: 14px; line-height: 1.45; color: var(--text);
+  word-break: break-all; font-family: ui-monospace, Menlo, Consolas, monospace;
+  -webkit-user-select: text; user-select: text;
+}
+.link-reasons { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.link-reasons li { font-size: 13.5px; line-height: 1.4; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
+.link-reasons li::before { content: "•"; color: var(--muted); line-height: 1.3; }
+.link-reasons li.danger::before { color: var(--danger); }
+.link-note { margin: 11px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted-2); }

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14171c" />
+<title>QRForge</title>
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>QRForge</span></div>
+    <span class="pill">أوفلاين</span>
+  </header>
+
+  <nav class="switch" role="tablist">
+    <button class="switch-btn on" data-view="create" role="tab" aria-selected="true">إنشاء</button>
+    <button class="switch-btn" data-view="read" role="tab" aria-selected="false">قراءة</button>
+  </nav>
+
+  <main>
+    <section class="view on" id="view-create">
+      <div class="chips" role="tablist">
+        <button class="chip on" data-type="text">نص</button>
+        <button class="chip" data-type="url">رابط</button>
+        <button class="chip" data-type="wifi">واي فاي</button>
+        <button class="chip" data-type="contact">جهة اتصال</button>
+        <button class="chip" data-type="email">إيميل</button>
+        <button class="chip" data-type="phone">تليفون</button>
+        <button class="chip" data-type="wa">واتساب</button>
+      </div>
+
+      <div class="fields on" data-fields="text">
+        <label class="field"><span>النص</span>
+          <textarea id="f-text" rows="3" placeholder="أي حاجة، عربي كمان"></textarea>
+        </label>
+      </div>
+
+      <div class="fields" data-fields="url">
+        <label class="field"><span>الرابط</span>
+          <input id="f-url" dir="auto" type="url" inputmode="url" placeholder="example.com" autocapitalize="off" autocorrect="off" />
+        </label>
+      </div>
+
+      <div class="fields" data-fields="wifi">
+        <label class="field"><span>اسم الشبكة</span>
+          <input id="f-wifi-ssid" type="text" placeholder="MyNetwork" autocapitalize="off" autocorrect="off" />
+        </label>
+        <label class="field"><span>كلمة السر</span>
+          <input id="f-wifi-pass" type="text" placeholder="كلمة سر الشبكة" autocapitalize="off" autocorrect="off" />
+        </label>
+        <label class="field"><span>نوع الحماية</span>
+          <select id="f-wifi-enc">
+            <option value="WPA">WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">مفتوحة (بدون سر)</option>
+          </select>
+        </label>
+        <label class="check"><input id="f-wifi-hidden" type="checkbox" /><span>شبكة مخفية</span></label>
+      </div>
+
+      <div class="fields" data-fields="contact">
+        <div class="row2">
+          <label class="field"><span>الاسم الأول</span><input id="f-vc-first" type="text" /></label>
+          <label class="field"><span>اسم العائلة</span><input id="f-vc-last" type="text" /></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>الشركة</span><input id="f-vc-org" type="text" /></label>
+          <label class="field"><span>المسمى الوظيفي</span><input id="f-vc-title" type="text" /></label>
+        </div>
+        <label class="field"><span>تليفون</span><input id="f-vc-phone" type="tel" inputmode="tel" /></label>
+        <label class="field"><span>إيميل</span><input id="f-vc-email" type="email" inputmode="email" autocapitalize="off" /></label>
+        <label class="field"><span>موقع</span><input id="f-vc-url" dir="auto" type="url" inputmode="url" autocapitalize="off" /></label>
+        <label class="field"><span>العنوان</span><input id="f-vc-adr" type="text" /></label>
+      </div>
+
+      <div class="fields" data-fields="email">
+        <label class="field"><span>إلى</span><input id="f-em-to" dir="auto" type="email" inputmode="email" autocapitalize="off" /></label>
+        <label class="field"><span>الموضوع</span><input id="f-em-subject" type="text" /></label>
+        <label class="field"><span>الرسالة</span><textarea id="f-em-body" rows="2"></textarea></label>
+      </div>
+
+      <div class="fields" data-fields="phone">
+        <label class="field"><span>رقم التليفون</span><input id="f-ph-number" type="tel" inputmode="tel" placeholder="+20 100 000 0000" /></label>
+      </div>
+
+      <div class="fields" data-fields="wa">
+        <label class="field"><span>رقم الواتساب</span>
+          <input id="f-wa-phone" type="tel" inputmode="tel" placeholder="01012345678" />
+        </label>
+        <label class="field"><span>رسالة جاهزة (اختياري)</span>
+          <input id="f-wa-text" type="text" placeholder="أهلاً، عايز أستفسر عن..." />
+        </label>
+        <p class="hint" id="wa-hint">اكتب الرقم بأي شكل، وهيتحوّل لصيغة دولية +20 في اللينك.</p>
+      </div>
+
+      <div class="card preview-card">
+        <div class="qr-holder">
+          <canvas id="preview" width="260" height="260"></canvas>
+          <div class="empty" id="preview-empty">اكتب حاجة عشان يظهر الكود</div>
+        </div>
+        <div class="meta" id="preview-meta">لسه مفيش كود</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-share" disabled>مشاركة الصورة</button>
+        <button class="btn" id="btn-save" disabled>حفظ PNG</button>
+        <button class="btn" id="btn-copy" disabled>نسخ</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-read">
+      <div class="scanner" id="scanner">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+        <div class="scan-state" id="scan-state">الكاميرا مقفولة</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btn-cam">تشغيل الكاميرا</button>
+        <label class="btn" for="gallery">اختيار صورة</label>
+        <input id="gallery" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="card result-card">
+        <div class="result-head">
+          <span id="result-status">لسه مفيش قراءة</span>
+          <button class="btn tiny" id="btn-copy-result" disabled>نسخ</button>
+        </div>
+        <textarea id="result" dir="auto" readonly placeholder="النص اللي جوه الكود هيظهر هنا"></textarea>
+      </div>
+
+      <div class="card link-card" id="link-card" hidden>
+        <div class="link-head"><span id="link-verdict">رابط</span></div>
+        <div class="link-url" id="link-url" dir="ltr"></div>
+        <ul class="link-reasons" id="link-reasons"></ul>
+        <p class="link-note">الفحص كله على جهازك، من غير أي اتصال بخدمة خارجية، فمش بيقدر يتأكد من سمعة الموقع. افتح بس لو أنت واثق في الرابط.</p>
+        <div class="actions">
+          <button class="btn primary" id="btn-open-link" disabled>افتح الرابط</button>
+          <button class="btn" id="btn-dismiss-link">إلغاء</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">الأكواد بتتعمل وتتقري على جهازك. مفيش حاجة بتترفع.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./lib/qrcode.min.js"></script>
+<script src="./lib/jsqr.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
