@@ -1,6 +1,8 @@
 # QRForge
 
-Create and read QR codes on Windows. Offline, no account, no network calls.
+Create and read QR codes on Windows and Android. Offline, no account, no network calls.
+
+**Download:** https://adhamhatem05.github.io/qrforge/ — Android APK, Windows build, and the web version.
 
 ![Create tab](docs/screens/create.png)
 
